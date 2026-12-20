@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>متابعة استراحات سليمان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a clean public-service portal page, formal and orderly
+   IDEA the unified Saudi government web style: white cards, green primary, gray canvas, clear tabs
+   PICTURE stage progress card: ten columns filling in green, current stage outlined
+   COLOUR white cards on gray #f3f4f6, green #1b8354 primary, dark green #074d31 strip and footer
+   TYPE IBM Plex Sans Arabic throughout
+   LAYOUT header, sticky tabs, one view per tab; editing in dialogs so it works on a phone */
+:root{color-scheme:light;--bg:#f3f4f6;--card:#fff;--ink:#161616;--mute:#4d5761;--line:#d2d6db;--soft:#f3fcf6;--g:#1b8354;--gd:#074d31;--track:#e5e7eb;--ok:#067647;--info:#175cd3;--warn:#b54708;--bad:#b42318}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.strip{background:var(--gd);color:#fff;font-size:13px;padding-block:7px}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hdr{background:var(--card);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;border-radius:10px;background:var(--g);display:grid;place-items:center;flex:none}
+.mark svg{width:26px;height:26px}
+.brand b{display:block;font-size:17px;line-height:1.3}
+.brand span{font-size:13px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a.on{color:var(--g);border-bottom-color:var(--g)}
+.tabs a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+main{padding-block:20px 8px}
+h1{font-size:clamp(26px,3.6vw,36px);line-height:1.2;margin:0 0 4px;font-weight:600}
+.sub{margin:0 0 18px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.2vw,24px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
+.ct{margin:0 0 12px;font-size:18px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.ct em{font-style:normal;font-size:14px;color:var(--mute);font-weight:400}
+.big{font-size:clamp(56px,8vw,84px);line-height:1;font-weight:600;margin:6px 0 14px;color:var(--g)}
+.big small{font-size:.45em;color:var(--mute)}
+.track{height:12px;background:var(--track);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--g);border-radius:99px}
+.lead{margin:14px 0 0;color:var(--mute)}
+.lead b{color:var(--ink);font-weight:600}
+.sky{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1vw,12px);align-items:end}
+.col{display:flex;flex-direction:column;gap:6px;text-align:center}
+.pct{font-size:13px;color:var(--mute);white-space:nowrap}
+.tower{height:clamp(130px,17vw,190px);background:var(--track);border-radius:8px 8px 4px 4px;position:relative;overflow:hidden}
+.tower i{position:absolute;inset-inline:0;bottom:0;background:var(--g);transition:height .8s}
+.col.cur .tower{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--g)}
+.col.cur .pct,.col.cur .sn{color:var(--g);font-weight:600}
+.sn{font-size:15px;font-weight:600}
+.nm{font-size:12.5px;line-height:1.35;color:var(--mute);min-height:2.7em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-top:18px}
+.fg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;border-top:4px solid var(--g)}
+.fg span{display:block;color:var(--mute);font-size:14px}
+.fg .num{font-size:clamp(22px,2.6vw,28px);font-weight:600;white-space:nowrap;margin-top:4px}
+.fg .num.neg{color:var(--bad)}
+.fg .num small{font-size:14px;color:var(--mute);font-weight:400}
+.sec{padding-top:24px}
+h2{font-size:clamp(20px,2.3vw,24px);margin:0 0 12px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+ul.list li small{color:var(--mute);white-space:nowrap;background:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px}
+.empty{color:var(--mute);padding:10px 0}
+.pill{font-size:13px;padding:2px 10px;border-radius:6px;white-space:nowrap;font-weight:500;display:inline-block}
+.s-done{color:var(--ok);background:#e7f6ee}
+.s-go{color:var(--info);background:#e8effc}
+.s-stop{color:var(--warn);background:#fdf0e3}
+.s-cancel{color:var(--mute);background:var(--track);text-decoration:line-through}
+.s-none{color:var(--mute);background:var(--track)}
+.r-ready{color:var(--ok)}.r-wait{color:var(--mute)}.r-early{color:var(--bad);font-weight:600}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:600;color:var(--mute);text-align:start;background:var(--bg);padding:10px 8px;white-space:nowrap;font-size:14px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:middle}
+td.n,th.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.grp td{background:var(--soft);font-weight:600;color:var(--gd);border-bottom:1px solid var(--line)}
+tr.grp td span{font-weight:400;color:var(--mute);margin-inline-start:8px;font-size:14px}
+td.note{color:var(--mute);font-size:14px;max-width:280px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn{font:600 15px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--g);background:var(--g);color:#fff;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--g)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:14px}
+.btn.danger{background:#fff;border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+select.inl{font:14px "IBM Plex Sans Arabic",sans-serif;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;min-height:34px}
+.edbar{position:sticky;bottom:0;z-index:6;background:var(--gd);color:#fff}
+.edbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+.edbar .btn{background:#fff;color:var(--gd);border-color:#fff}
+.edbar .btn.ghost{background:transparent;color:#fff}
+.modebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+dialog.form{border:0;border-radius:14px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog.form::backdrop{background:rgba(7,77,49,.35)}
+dialog.form form{display:grid;gap:12px;padding:20px}
+dialog.form h3{margin:0;font-size:19px}
+.fl{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.fl input,.fl select,.fl textarea{font:16px "IBM Plex Sans Arabic",sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;width:100%}
+.fl textarea{min-height:80px;resize:vertical}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;color:var(--ink);font-size:15px}
+.checks label{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--g);flex:none}
+.att{font:500 13px "IBM Plex Sans Arabic",sans-serif;display:inline-flex;align-items:center;min-height:30px;padding:0 10px;margin:2px;border-radius:6px;border:1px solid var(--g);color:var(--g);background:#fff;text-decoration:none;cursor:pointer;white-space:nowrap}
+.attl{display:grid;gap:6px;color:var(--ink);font-size:15px}
+.attl label{display:flex;align-items:center;gap:8px}
+.attl input[type=checkbox]{width:20px;height:20px;accent-color:var(--g)}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.acts{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px}
+.acts div{display:flex;gap:8px}
+.feed{display:grid;gap:14px}
+.entry{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.entry header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.entry time{font-weight:600;color:var(--g)}
+.entry p{margin:0 0 10px;white-space:pre-wrap}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.thumbs button{padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;background:var(--track)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.msg{font-size:14px;color:var(--mute)}
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(96vw,1200px)}
+dialog#lb::backdrop{background:rgba(0,0,0,.82)}
+dialog#lb img{max-width:100%;max-height:84vh;display:block;border-radius:8px}
+dialog#lb .btn{margin-top:10px}
+.payer{display:grid;gap:14px}
+.prow{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:12px;align-items:center}
+.bar{height:10px;background:var(--track);border-radius:99px;overflow:hidden;display:block}
+.bar i{display:block;height:100%;background:var(--g);border-radius:99px}
+footer{background:var(--gd);color:#e6f4ec;margin-top:32px;padding-block:22px;font-size:14px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid2,.frow{grid-template-columns:minmax(0,1fr)}.nm{display:none}}
+ul.list li small.wrap{white-space:normal;background:none;padding:0}
+@media(max-width:640px){
+body{font-size:15px}
+.wrap{padding-inline:12px}
+.strip{display:none}
+.hdr .wrap{padding-block:10px;gap:10px}
+.brand{gap:10px}.mark{width:36px;height:36px;border-radius:8px}.mark svg{width:20px;height:20px}
+.brand b{font-size:16px}.brand span{display:none}
+.modebar{width:100%;gap:6px}
+.modebar .chip{order:3;width:100%;justify-content:center;font-size:12.5px;padding:4px 10px}
+.modebar .btn.sm{flex:1;min-height:36px;padding:0 8px;font-size:13px}
+.tabs a{padding:11px 10px;font-size:14px}
+main{padding-block:14px 8px}
+h1{font-size:23px}
+.sub{font-size:14px;margin-bottom:12px}
+.card{padding:14px;border-radius:10px}
+.ct{font-size:16px;margin-bottom:10px}
+.ct>.btn{min-height:38px;padding:0 14px;font-size:14px}
+.big{font-size:52px;margin:2px 0 10px}
+.tower{height:110px}
+.sky{gap:3px}.pct{font-size:10.5px}.sn{font-size:13px}
+.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.fg{padding:10px 12px;border-top-width:3px}
+.fg span{font-size:12.5px}
+.fg .num{font-size:19px}
+.sec{padding-top:16px}
+.grid2{gap:12px}
+ul.list li{padding:9px 0;font-size:14px}
+table{font-size:14px}
+.stack thead{display:none}
+.stack,.stack tbody{display:block}
+.stack tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.stack tr.grp{border:0;background:none;padding:6px 2px 4px;margin:6px 0 4px}
+.stack tr.grp td{background:none;padding:0;font-size:15px}
+.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0;max-width:none;text-align:start}
+.stack td[data-l]::before{content:attr(data-l);color:var(--mute);flex:none;font-size:13px}
+.stack td.n{text-align:start}
+.stack td.e{display:none}
+.card.scroll:has(> table.stack){background:none;border:0;padding:0}
+.stack td[data-l="#"]{display:none}
+.stack td[data-l="البند"],.stack td[data-l="المهمة"],.stack td[data-l="المستند"],.stack td[data-l="المقاول"]{font-weight:600;font-size:15px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.stack td[data-l="البند"]::before,.stack td[data-l="المهمة"]::before,.stack td[data-l="المستند"]::before,.stack td[data-l="المقاول"]::before{display:none}
+.stack td.note{display:block;font-size:13.5px}
+.stack td.note::before{display:block;margin-bottom:2px}
+.stack td.note.e{display:none}
+.stack td:last-child:has(.btn){justify-content:flex-end;padding-top:8px}
+.stack td:last-child .btn{min-height:38px;width:100%}
+.stack tr td[colspan]{display:block}
+.thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.entry{padding:12px 14px}
+dialog.form form{padding:16px}
+.edbar .wrap{padding-block:8px}
+.edbar .btn.sm{min-height:38px}
+}
+</style>
+<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<div class="strip"><div class="wrap"><span>بوابة متابعة المشروع</span><span>حائل</span></div></div>
+<header class="hdr"><div class="wrap">
+  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"></path></svg></span><div><b>تشطيب استراحات سليمان</b><span>متابعة سير العمل والمالية</span></div></div>
+  <div class="modebar"><a class="btn ghost sm" id="hdrMap" href="#" target="_blank" rel="noopener" hidden="">الموقع على الخريطة</a><span class="chip"><span class="dot"></span><span id="upd"></span></span><button class="btn ghost sm" id="prevBtn" type="button" hidden="">عرض كما يراه سليمان</button></div>
+</div></header>
+<nav class="tabs" aria-label="أقسام الموقع"><div class="wrap" id="tabs">
+  <a href="#overview">نظرة عامة</a><a href="#tasks">المهام العامة</a><a href="#items">البنود</a><a href="#money">المالية</a><a href="#log">سجل المتابعة</a><a href="#prices">العروض والعقود</a><a href="#docs">المستندات</a>
+</div></nav>
+
+<main class="wrap">
+ <section id="v-overview">
+  <h1>لوحة متابعة المشروع</h1>
+  <p class="sub">أربع استراحات · عشر مراحل تنفيذ مرتبة حسب تسلسل العمل</p>
+  <div class="hero">
+   <div class="card"><h3 class="ct">نسبة الإنجاز الكلية</h3><p class="big" id="big"></p><div class="track"><i id="bigBar"></i></div><p class="lead" id="lead"></p></div>
+   <div class="card"><h3 class="ct">تقدم المراحل <em>المرحلة الحالية محددة بالأخضر</em></h3><div class="sky" id="sky"></div></div>
+  </div>
+  <div class="figs" id="figs"></div>
+  <div class="sec"><div class="card" id="locCard"><h3 class="ct">موقع المشروع</h3><div class="ct" style="margin:0"><span id="locTxt" class="msg"></span><a class="btn" id="locBtn" href="#" target="_blank" rel="noopener">فتح الموقع في الخرائط</a></div></div></div>
+  <div class="sec"><div class="card"><h3 class="ct">المهام العامة <a href="#tasks" class="msg">كل المهام</a></h3><ul class="list" id="ovTasks"></ul></div></div>
+  <div class="sec grid2">
+   <div class="card"><h3 class="ct">جاهز للبدء <em id="nReady"></em></h3><ul class="list" id="ready"></ul></div>
+   <div class="card"><h3 class="ct">قيد التنفيذ والتنبيهات <em id="nGo"></em></h3><ul class="list" id="going"></ul></div>
+  </div>
+  <div class="sec"><div class="card"><h3 class="ct">آخر تحديث من الموقع <a href="#log" class="msg">كل التحديثات</a></h3><div id="lastLog"></div></div></div>
+ </section>
+
+
+ <section id="v-tasks" hidden="">
+  <div class="ct"><h1>المهام العامة</h1><button class="btn ed" type="button" data-add="tasks" hidden="">إضافة مهمة</button></div>
+  <p class="sub">الإجراءات والتجهيزات اللي تسبق الشغل أو تمشي معه: الرخص والمخططات والكهرباء المؤقتة وغيرها.</p>
+  <div class="card scroll"><table class="stack" id="tTasks"></table></div>
+ </section>
+
+ <section id="v-items" hidden="">
+  <div class="ct"><h1>البنود حسب مراحل التنفيذ</h1><button class="btn ed" type="button" data-add="items" hidden="">إضافة بند</button></div>
+  <p class="sub">عمود «جاهز؟» يتحدث لحاله: ينبهك إذا بدأ بند قبل ما يخلص الشغل اللي قبله.</p>
+  <div class="card scroll"><table class="stack" id="tItems"></table></div>
+ </section>
+
+ <section id="v-money" hidden="">
+  <h1>المالية</h1><p class="sub">المبالغ المستلمة تتجمع في رصيد واحد، وكل مصروف ينقص منه.</p>
+  <div class="figs" id="mfigs" style="margin-top:0"></div>
+  <div class="sec grid2">
+   <div class="card"><h3 class="ct">المبالغ المستلمة <button class="btn sm ed" type="button" data-add="funds" hidden="">إضافة مبلغ</button></h3><div class="payer" id="payers"></div><div class="scroll" style="margin-top:14px"><table class="stack" id="tFunds"></table></div></div>
+   <div class="card"><h3 class="ct">حسابات المقاولين <button class="btn sm ed" type="button" data-add="cons" hidden="">إضافة مقاول</button></h3><div class="scroll"><table class="stack" id="tCons"></table></div></div>
+  </div>
+  <div class="sec"><div class="card"><h3 class="ct">المصروفات <button class="btn sm ed" type="button" data-add="exps" hidden="">إضافة مصروف</button></h3><div class="scroll"><table class="stack" id="tExps"></table></div></div></div>
+ </section>
+
+ <section id="v-log" hidden="">
+  <h1>سجل المتابعة والصور</h1><p class="sub">ملاحظات الزيارات وصور الموقع، الأحدث أولاً.</p>
+  <div class="card ed" id="addBox" hidden="" style="margin-bottom:16px">
+   <h3 class="ct">إضافة تحديث <em>ينشر مباشرة</em></h3>
+   <div class="frow"><label class="fl">التاريخ<input type="date" id="lDate"></label><label class="fl">الصور<input type="file" id="lImgs" accept="image/*" multiple=""></label></div>
+   <label class="fl" style="margin-top:10px">وش صار في الموقع<textarea id="lText"></textarea></label>
+   <div class="thumbs" id="lPrev" style="margin-top:10px"></div>
+   <div class="acts"><button class="btn" id="lSave" type="button">نشر التحديث</button><span class="msg" id="lMsg"></span></div>
+  </div>
+  <div class="feed" id="feed"></div>
+ </section>
+
+<section id="v-docs" hidden="">
+  <div class="ct"><h1>المستندات</h1><button class="btn ed" type="button" data-add="docs" hidden="">إضافة مستند</button></div>
+  <p class="sub">المخططات والرخص وعروض الأسعار والعقود وأي ملف يخص المشروع.</p>
+  <div class="card scroll"><table class="stack" id="tDocs"></table></div>
+ </section>
+
+ <section id="v-prices" hidden="">
+  <div class="ct"><h1>العروض والعقود</h1><button class="btn ed" type="button" data-add="quotes" hidden="">إضافة عرض</button></div>
+  <p class="sub">سجّل عرض كل مقاول. لما تعتمده يصير التزام عليك، وكل دفعة تسجلها مقابله تنقص من المتبقي له.</p>
+  <div class="figs" id="qfigs" style="margin-top:0"></div>
+  <div class="sec"><div class="card scroll"><table class="stack" id="tQuotes"></table></div></div>
+  <div class="sec"><div class="card"><h3 class="ct">أسعار المتر المرجعية <button class="btn sm ed" type="button" data-add="prices" hidden="">إضافة سعر</button></h3><div class="scroll"><table class="stack" id="tPrices"></table></div></div></div>
+ </section>
+</main>
+
+<div class="edbar" id="edbar" hidden=""><div class="wrap"><span id="edMsg">عندك تعديلات غير منشورة</span><div class="modebar"><button class="btn ghost sm" id="undoBtn" type="button">تراجع عن الكل</button><button class="btn sm" id="pubBtn" type="button">نشر التعديلات</button></div></div></div>
+
+<dialog class="form" id="dlg"><form id="dForm" method="dialog"><h3 id="dTitle"></h3><div id="dFields" style="display:grid;gap:12px"></div><span class="msg" id="dMsg"></span><div class="acts"><button class="btn danger sm" id="dDel" type="button">حذف</button><div><button class="btn ghost" id="dCancel" type="button">إلغاء</button><button class="btn" id="dOk" type="submit">حفظ</button></div></div></form></dialog>
+<dialog id="lb"><img id="lbImg" alt="صورة من الموقع"><button class="btn" id="lbX" type="button">إغلاق</button></dialog>
+<script id="state" type="application/json">{"updated": "2026-12-20T09:55:00.000Z", "items": [{"no": 1, "item": "اللياسة الداخلية والخارجية", "st": "منجز", "prog": 1, "sec": "أعمال مدنية ولياسة", "after": 0, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "مستلمة مليّسة"}, {"no": 1, "item": "التشييك على الميول والعزل", "st": "منجز", "prog": 1, "sec": "تجهيز وتسعير", "after": 0, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 1, "item": "التمتير وحصر الكميات", "st": "منجز", "prog": 1, "sec": "تجهيز وتسعير", "after": 0, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "تم أخذ مقاسات الجبس والأرضيات والدهان الداخلي (26 نوفمبر)"}, {"no": 1, "item": "التسعير واعتماد المقاولين", "st": "جاري", "prog": 0, "sec": "تجهيز وتسعير", "after": 0, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "زار الموقع الكهربائي والسباك والدهان (26 نوفمبر) · العروض في تبويب الأسعار"}, {"no": 1, "item": "تقديم طلب عداد الكهرباء", "st": "لم يبدأ", "prog": 0, "sec": "كهرباء", "after": 0, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "إجراءاته تطول، يُقدَّم بدري"}, {"no": 1, "item": "تقديم طلب عداد المياه", "st": "لم يبدأ", "prog": 0, "sec": "سباكة وصرف", "after": 0, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "إجراءاته تطول، يُقدَّم بدري"}, {"no": 2, "item": "تمديدات وسحب أسلاك الكهرباء", "st": "لم يبدأ", "prog": 0, "sec": "كهرباء", "after": 1, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "التأسيس منتهي، باقي سحب الأسلاك"}, {"no": 2, "item": "تمديدات التيار الخفيف (إنترنت، كاميرات، انتركم)", "st": "لم يبدأ", "prog": 0, "sec": "كهرباء", "after": 1, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 2, "item": "تمديدات التغذية والصرف", "st": "لم يبدأ", "prog": 0, "sec": "سباكة وصرف", "after": 1, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "التأسيس منتهي حسب الحصر"}, {"no": 2, "item": "تمديدات نحاس وتصريف التكييف", "st": "لم يبدأ", "prog": 0, "sec": "تكييف", "after": 1, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 2, "item": "الخزانات والمضخة", "st": "لم يبدأ", "prog": 0, "sec": "سباكة وصرف", "after": 1, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "يوجد خزانين بالموقع، كل استراحتين خزان مشترك"}, {"no": 2, "item": "البيارة / توصيل الصرف", "st": "لم يبدأ", "prog": 0, "sec": "سباكة وصرف", "after": 1, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "باقي تحديد مكان ماسورة الصرف"}, {"no": 2, "item": "تمديدات الغاز للمطبخ", "st": "لم يبدأ", "prog": 0, "sec": "مطبخ ودورات مياه", "after": 1, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "إن وجد، وإلا اجعله ملغي"}, {"no": 2, "item": "تجهيز مكان عدادات المياه", "st": "لم يبدأ", "prog": 0, "sec": "سباكة وصرف", "after": 1, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "يُجهز قبل طلب التوصيل من شركة المياه"}, {"no": 3, "item": "تجربة ضغط السباكة وكشف التسربات", "st": "لم يبدأ", "prog": 0, "sec": "سباكة وصرف", "after": 2, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "قبل إغلاق الجدران والأرضيات"}, {"no": 3, "item": "التأكد من عزل الحمامات والمطبخ (تجربة غمر)", "st": "لم يبدأ", "prog": 0, "sec": "عزل", "after": 2, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 3, "item": "التأكد من عزل السطح والميول", "st": "لم يبدأ", "prog": 0, "sec": "عزل", "after": 1, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "العزل المائي منفذ (495 م²، ضمان 10 سنوات من يوليو 2025). المتبقي: التأكد من الميول وطبقة الحماية وتجربة غمر، وتجنب أي تكسير أو تثبيت على السطح لأنه يلغي الضمان."}, {"no": 4, "item": "أسقف جبس بورد", "st": "لم يبدأ", "prog": 0, "sec": "جبس ودهانات", "after": 3, "exec": "", "qty": 400, "unit": "م²", "price": 34, "end": "", "notes": "كل الأسقف الداخلية، الخيار المفضل 34 (الاقتصادي 28) · بعد تمديدات الكهرباء والتكييف"}, {"no": 5, "item": "الدرايش (نوافذ ألمنيوم)", "st": "لم يبدأ", "prog": 0, "sec": "أبواب ونوافذ", "after": 3, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 5, "item": "الأبواب الخارجية", "st": "لم يبدأ", "prog": 0, "sec": "أبواب ونوافذ", "after": 3, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 6, "item": "اختيار وتوريد البلاط والسيراميك", "st": "لم يبدأ", "prog": 0, "sec": "بلاط ورخام", "after": 1, "exec": "", "qty": 853, "unit": "م²", "price": 25, "end": "", "notes": "شامل هدر 10%، السعر 20–25 ر/م² شامل الضريبة والتوصيل (محسوب على الأعلى) · يُطلب بدري عشان التوريد ما يأخر التركيب"}, {"no": 6, "item": "بلاط الأرضيات (مصنعية)", "st": "لم يبدأ", "prog": 0, "sec": "بلاط ورخام", "after": 5, "exec": "", "qty": 400, "unit": "م²", "price": 20, "end": "", "notes": "مصنعية 20 ر/م² بدون مواد التركيب، 400 م² صافي · 20 ريال/م² بدون المواد"}, {"no": 6, "item": "سيراميك الحمامات والمطبخ (مصنعية)", "st": "لم يبدأ", "prog": 0, "sec": "بلاط ورخام", "after": 3, "exec": "", "qty": 375, "unit": "م²", "price": 20, "end": "", "notes": "جدران المطابخ 165 + الحمامات 210 م² بكامل الارتفاع"}, {"no": 6, "item": "رخام الدرج والعتبات", "st": "لم يبدأ", "prog": 0, "sec": "بلاط ورخام", "after": 5, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 7, "item": "معجون ودهانات داخلية", "st": "لم يبدأ", "prog": 0, "sec": "جبس ودهانات", "after": 6, "exec": "", "qty": 970.83, "unit": "م²", "price": 13, "end": "", "notes": "الجزيرة 13 (777 بـ 8). المساحة تقديرية قبل خصم الفتحات وجدران السيراميك · الوجه الأخير بعد التركيبات"}, {"no": 7, "item": "دهان أسقف الجبس بورد", "st": "لم يبدأ", "prog": 0, "sec": "جبس ودهانات", "after": 6, "exec": "", "qty": 400, "unit": "م²", "price": 16, "end": "", "notes": "16 ر/م² شامل المواد"}, {"no": 8, "item": "تركيب لوحة التوزيع", "st": "لم يبدأ", "prog": 0, "sec": "كهرباء", "after": 7, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "طبلون خاص لكل استراحة (4 طبالين)"}, {"no": 8, "item": "الإنارة والأفياش", "st": "لم يبدأ", "prog": 0, "sec": "كهرباء", "after": 7, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 8, "item": "تركيب وحدات التكييف", "st": "لم يبدأ", "prog": 0, "sec": "تكييف", "after": 7, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 8, "item": "الأطقم الصحية والمغاسل", "st": "لم يبدأ", "prog": 0, "sec": "مطبخ ودورات مياه", "after": 7, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 8, "item": "السخانات", "st": "لم يبدأ", "prog": 0, "sec": "سباكة وصرف", "after": 7, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 8, "item": "الشفاطات", "st": "لم يبدأ", "prog": 0, "sec": "مطبخ ودورات مياه", "after": 7, "exec": "", "qty": 11, "unit": "حبة", "price": 50, "end": "", "notes": "7 للحمامات و4 للمطابخ"}, {"no": 8, "item": "خزائن المطبخ", "st": "لم يبدأ", "prog": 0, "sec": "مطبخ ودورات مياه", "after": 7, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 8, "item": "الأبواب الداخلية", "st": "لم يبدأ", "prog": 0, "sec": "أبواب ونوافذ", "after": 7, "exec": "", "qty": 19, "unit": "باب", "price": 350, "end": "", "notes": "8 غرف 100×220، 3 مجالس 120×220، 7 حمامات 90×220، ومستودع. شامل التوريد والتركيب والحلق والإكسسوارات والضريبة"}, {"no": 8, "item": "إكسسوارات الحمامات والمرايا", "st": "لم يبدأ", "prog": 0, "sec": "مطبخ ودورات مياه", "after": 7, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 8, "item": "تركيب الكاميرات والانتركم", "st": "لم يبدأ", "prog": 0, "sec": "كهرباء", "after": 7, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 9, "item": "دهان الواجهات", "st": "لم يبدأ", "prog": 0, "sec": "واجهات وأسوار", "after": 5, "exec": "", "qty": null, "unit": "م²", "price": null, "end": "", "notes": "بعد تركيب الدرايش والأبواب الخارجية"}, {"no": 9, "item": "تشطيب الأسوار", "st": "لم يبدأ", "prog": 0, "sec": "واجهات وأسوار", "after": 1, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 9, "item": "البوابة الخارجية والتماتيك", "st": "لم يبدأ", "prog": 0, "sec": "واجهات وأسوار", "after": 2, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "يحتاج تمديد كهرباء للموتور"}, {"no": 9, "item": "إنترلوك وممرات", "st": "لم يبدأ", "prog": 0, "sec": "حوش وجلسات خارجية", "after": 2, "exec": "", "qty": null, "unit": "م²", "price": null, "end": "", "notes": "بعد التمديدات الخارجية تحت الأرض"}, {"no": 9, "item": "عشب صناعي وتشجير", "st": "لم يبدأ", "prog": 0, "sec": "حوش وجلسات خارجية", "after": 2, "exec": "", "qty": null, "unit": "م²", "price": null, "end": "", "notes": ""}, {"no": 9, "item": "جلسات خارجية ومظلات", "st": "لم يبدأ", "prog": 0, "sec": "حوش وجلسات خارجية", "after": 2, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 9, "item": "إنارة خارجية", "st": "لم يبدأ", "prog": 0, "sec": "حوش وجلسات خارجية", "after": 2, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 10, "item": "توصيل التيار الكهربائي (العداد)", "st": "لم يبدأ", "prog": 0, "sec": "كهرباء", "after": 8, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 10, "item": "توصيل المياه (العداد)", "st": "لم يبدأ", "prog": 0, "sec": "سباكة وصرف", "after": 3, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 10, "item": "فحص وتشغيل الكهرباء والتكييف والسباكة", "st": "لم يبدأ", "prog": 0, "sec": "كهرباء", "after": 8, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "بعد توصيل العدادات"}, {"no": 10, "item": "التنظيف النهائي", "st": "لم يبدأ", "prog": 0, "sec": "أعمال مدنية ولياسة", "after": 9, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": ""}, {"no": 10, "item": "الاستلام والتسليم لسليمان", "st": "لم يبدأ", "prog": 0, "sec": "تجهيز وتسعير", "after": 9, "exec": "", "qty": null, "unit": "", "price": null, "end": "", "notes": "بعد ما يخلص كل شي"}], "exps": [{"date": "2026-12-19", "amt": 100, "desc": "تنظيف الموقع والإشراف", "who": "عامل النظافة", "qid": "qclean1219", "sec": "تجهيز وتسعير", "method": "نقدي", "note": "", "att": []}, {"date": "2026-12-19", "amt": 350, "desc": "مواد كهرباء لتوصيل الكهرباء المؤقتة من الجيران", "who": "الكهربائي", "qid": "qelec1219", "sec": "كهرباء", "method": "نقدي", "note": "مواد", "att": []}, {"date": "2026-12-19", "amt": 50, "desc": "أجرة توصيل الكهرباء المؤقتة من الجيران", "who": "الكهربائي", "qid": "qelec1219", "sec": "كهرباء", "method": "نقدي", "note": "مصنعية", "att": []}, {"date": "2026-12-19", "amt": 500, "desc": "مقدم تصليح الشينكو وإضافة باب داخلي", "who": "الحداد", "qid": "qhaddad1219", "sec": "واجهات وأسوار", "method": "نقدي", "note": "المتبقي 100", "att": []}, {"date": "2026-12-20", "amt": 100, "desc": "المتبقي من تصليح الشينكو وإضافة باب داخلي", "who": "الحداد", "qid": "qhaddad1219", "sec": "واجهات وأسوار", "method": "نقدي", "note": "دفعة أخيرة", "att": []}], "cons": [{"name": "عامل النظافة", "spec": ["تجهيز وتسعير"], "phone": "", "agr": null, "note": "تنظيف الموقع والإشراف"}, {"name": "الكهربائي", "spec": ["كهرباء"], "phone": "", "agr": null, "note": ""}, {"name": "الحداد", "spec": ["واجهات وأسوار"], "phone": "", "agr": null, "note": ""}], "funds": [{"date": "2026-12-18", "payer": "سليمان", "amt": 5000, "note": "حوالة", "att": [{"k": "img", "id": "r-transfer-20261218"}]}], "prices": [{"item": "بلاط (مصنعية تركيب)", "opt": "—", "price": 20, "mat": "لا", "note": "غير شامل الأدوات"}, {"item": "دهان داخلي", "opt": "الجزيرة", "price": 13, "mat": "نعم", "note": ""}, {"item": "دهان داخلي", "opt": "777", "price": 8, "mat": "نعم", "note": ""}, {"item": "دهان أسقف جبس بورد", "opt": "—", "price": 16, "mat": "نعم", "note": ""}, {"item": "دهان خارجي", "opt": "الجزيرة بروفايل", "price": 24, "mat": "نعم", "note": ""}, {"item": "دهان خارجي", "opt": "بروفايل شركة عادية", "price": 20, "mat": "نعم", "note": ""}, {"item": "جبس بورد (أسقف)", "opt": "النوع الأفضل", "price": 34, "mat": "نعم", "note": "الأفضل حسب ملاحظتك"}, {"item": "جبس بورد (أسقف)", "opt": "النوع الأرخص", "price": 28, "mat": "نعم", "note": ""}, {"item": "سيراميك (توريد)", "opt": "مورد", "price": 25, "mat": "نعم", "note": "20–25 ر/م² شامل الضريبة والتوصيل · أسعار 28 نوفمبر"}, {"item": "أبواب داخلية", "opt": "سعر موحد للباب", "price": 350, "mat": "نعم", "note": "للباب الواحد شامل التوريد والتركيب والحلق والمفصلات والمقابض والأقفال والضريبة · أسعار 28 نوفمبر"}, {"item": "سلك 4 ملم²", "opt": "لفة 100 م", "price": 380, "mat": "نعم", "note": "شامل الضريبة · أسعار 28 نوفمبر"}, {"item": "سلك 6 ملم²", "opt": "لفة 100 م", "price": 586, "mat": "نعم", "note": "شامل الضريبة · أسعار 28 نوفمبر"}, {"item": "سلك 10 ملم²", "opt": "لفة 100 م", "price": 800, "mat": "نعم", "note": "شامل الضريبة · أسعار 28 نوفمبر"}, {"item": "سلك 25 ملم²", "opt": "للمتر الطولي", "price": 76, "mat": "نعم", "note": "مفرد أو متعدد النواقل غير مؤكد · أسعار 28 نوفمبر"}, {"item": "فيش كهرباء مفرد", "opt": "للحبة", "price": 13, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "مفتاح إنارة ثلاثي", "opt": "للحبة", "price": 12.5, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "مفتاح مكيف", "opt": "للحبة", "price": 27, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "مفتاح سخان", "opt": "للحبة", "price": 23, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "لوحة توزيع 12 خط", "opt": "للحبة", "price": 645, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "لوحة توزيع 18 خط", "opt": "للحبة", "price": 855, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "مروحة شفط", "opt": "للحبة", "price": 50, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "كرسي حمام كامل", "opt": "للحبة", "price": 410, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "خلاط مغسلة", "opt": "للحبة", "price": 70, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "شطاف", "opt": "للحبة", "price": 25, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "سخان مياه 50 لتر", "opt": "للحبة", "price": 260, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "صفاية أرضية", "opt": "للحبة", "price": 115, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "مضخة مياه", "opt": "للحبة", "price": 270, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "أسمنت أبيض", "opt": "للكيس", "price": 32, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "غراء سيراميك", "opt": "كيس 20 كجم", "price": 25, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "ترويبة فواصل", "opt": "للكيس", "price": 37, "mat": "نعم", "note": "أسعار 28 نوفمبر"}, {"item": "فواصل وكلبسات تسوية", "opt": "للكيس", "price": 40, "mat": "نعم", "note": "أسعار 28 نوفمبر"}], "log": [{"d": "2026-11-24", "t": "تمت الزيارة والاطلاع على الموقع", "imgs": []}, {"d": "2026-11-24", "t": "صور الموقع الحالية: المبنى مليّس من الداخل والخارج، والتمديدات الكهربائية والصحية ظاهرة في الحمامات، والأرضيات ترابية بدون تسوية، والأحواش والممرات بدون تشطيب، والموقع يحتاج تنظيف من المخلفات.", "imgs": ["75b952fc7aff7d518aaef1a0c55b609c", "477c864bf4d3840590ce1a4ba62453ad", "3d02e4381fa1b142aab80532255ca404", "3a6f8a5bdac2c7526b7a8ded2f87b29a", "5e2be2be1aa3f4667799201fd22b74b1", "985dc589b621d52d75cb0a56c5ab92fc", "500cddfedb051ceaba32aac7f952463c", "73876e0b5e055ddc1a949254fe251466", "b7713f764e91f350c4067f76d214c191", "facfd40ac6ea79cf7f916b9c78bd0f02", "89d551fafc16e13dcd0afa4a8c61a7f8", "a9efe461dfd15d1ffb0763ba4a076956", "5620b3837f56920942af4756e41bf54e", "9e2dee5993a3de92eb8aea39d398cfaf"]}, {"d": "2026-11-26", "t": "زيارة الموقع:\n- يوجد خزانين، كل استراحتين خزان مشترك.\n- تم أخذ مقاسات الجبس والأرضيات والدهان الداخلي للحسبة.\n- الكهرباء: طبلون خاص لكل استراحة.\n- زار الموقع الكهربائي والسباك والدهان.\n- باقي: تحديد مكان ماسورة الصرف، وتجهيز مكان لعدادات المياه.", "imgs": []}, {"d": "2026-11-28", "t": "حصر مبدئي وأسعار من العمال والموردين: سيراميك 853 م² شامل الهدر، جبس بورد 400 م²، دهان داخلي 971 م² تقريباً، 19 باب داخلي، 11 شفاط. اختيار مصنعية الكهرباء والسباكة فقط (16,000) وشراء المواد مباشرة. الإجمالي المحسوب حتى الآن 92,646 ريال بدون مواد الكهرباء والسباكة والنوافذ والأبواب الخارجية والدهان الخارجي والأحواش.", "imgs": []}, {"d": "2026-12-19", "t": "دُفع 100 ريال لعامل النظافة (تنظيف وإشراف). دُفع 400 ريال لتوصيل الكهرباء المؤقتة من الجيران (350 مواد + 50 أجرة). اتُّفق مع الحداد على تصليح الشينكو وإضافة باب داخلي بـ 600 ريال، دُفع منها 500 مقدم والمتبقي 100، ويبدأ العمل الأحد 20 ديسمبر الصبح.", "imgs": []}, {"d": "2026-12-20", "t": "اكتمل تركيب الشينكو حول الموقع، وتم وضع باب داخلي لإحدى الغرف لتخزين الأدوات. دُفع المتبقي للحداد (100 ريال). جاري استكمال تنشيط رخصة البناء.", "imgs": ["080937ff08432933927435153b7b34c1"]}], "quotes": [{"id": "q8483e9d76a", "who": "مقاول العرض الأول", "scope": "تشطيب كامل حسب جدول الكميات (أرضيات، أسقف، دهانات، كهرباء، سباكة، أبواب ونوافذ)", "amt": 116184.5, "st": "مرفوض", "date": "2026-11-24", "items": [], "note": "شامل ضريبة 15% (قبل الضريبة 101,030). المساحات (بلاط 250 م²، أسقف 250 م²) تقارب مساحة الأربع وحدات، لكن عدد التركيبات (كرسيين، مغسلة مطبخ وحدة، خزان ومضخة ولوحة توزيع وحدة) يكفي وحدة وحدة فقط. لازم توضيح من المقاول. ناقص: أرضيات الحمامات والمطابخ، التكييف، خزائن المطبخ، العزل، الحوش.", "att": []}, {"id": "l0219s5h1p6r", "who": "الكهربائي والسباك", "scope": "الكهرباء والسباكة توريد وتركيب كامل", "amt": 66000, "st": "مرفوض", "date": "2026-11-28", "items": [], "note": "البديل اللي ما تم اختياره", "att": []}, {"id": "qhaddad1219", "who": "الحداد", "scope": "تصليح الشينكو حول الموقع + إضافة باب داخلي", "amt": 600, "st": "معتمد", "date": "2026-12-19", "items": [], "note": "مدفوع كامل (500 مقدم + 100 بعد الانتهاء). اكتمل العمل 20 ديسمبر.", "att": []}, {"id": "qclean1219", "who": "عامل النظافة", "scope": "تنظيف الموقع والإشراف", "amt": 100, "st": "معتمد", "date": "2026-12-19", "items": [], "note": "مدفوع كامل", "att": []}, {"id": "qelec1219", "who": "الكهربائي", "scope": "توصيل كهرباء مؤقتة من الجيران (مواد 350 + أجرة 50)", "amt": 400, "st": "معتمد", "date": "2026-12-19", "items": [], "note": "مدفوع كامل", "att": []}], "tasks": [{"t": "استلام مخططات المبنى", "st": "تم", "who": "أسامة", "date": "2026-11-24", "before": "", "note": "المخططات متوفرة", "att": [], "ord": 0}, {"t": "تفعيل وتجديد رخصة البناء", "st": "تحت الإجراء", "who": "اسامة", "date": "2026-11-24", "before": "قبل بدء التنفيذ", "note": "الرخصة موقوفة من بلدية الجنوب · البلدية طلبت تنظيف الموقع وإعادة تركيب الشينكو قبل تنشيط الرخصة (25 نوفمبر) · 20 ديسمبر: اكتملت متطلبات البلدية (التنظيف والشينكو)، وجاري استكمال التنشيط", "att": [], "ord": 4}, {"t": "توفير كهرباء مؤقتة من الجيران", "st": "تم", "who": "اسامة", "date": "2026-12-19", "before": "قبل بدء التنفيذ", "note": "لحين توصيل العداد · بديل رسمي: طلب إيصال خدمة كهرباء مؤقتة من الشركة السعودية للكهرباء · 19 ديسمبر: دُفع 350 مواد + 50 أجرة توصيل", "att": [], "ord": 1}, {"t": "التعاقد مع مكتب هندسي مشرف معتمد", "st": "متوقف", "who": "", "date": "", "before": "قبل بدء التنفيذ", "note": "شرط في رخصة البناء", "att": [], "ord": 5}, {"t": "تحديث وثيقة تأمين العيوب الخفية باسم المالك الحالي", "st": "لم يبدأ", "who": "", "date": "", "before": "قبل بدء التنفيذ", "note": "لازم تنتقل باسم سليمان. يُرفع الطلب عن طريق المقاول أو المالك، ومطلوب صورة الصك · الوثيقة الحالية باسم المالك السابق. التأكد من شركة التأمين أو المقاول", "att": [], "ord": 7}, {"t": "إصدار شهادة الإشغال", "st": "لم يبدأ", "who": "", "date": "", "before": "عند اكتمال البناء", "note": "من منصة بلدي: رخصة صادرة من 6 أشهر فأكثر، مكتب هندسي يرفع التقرير، معاينة البلدية، سداد الرسوم. ما تصدر لوحدة منفصلة، لازم الأربع تخلص. تصدر معها شهادة امتثال المباني، وهي شرط لإطلاق التيار الكلي", "att": [], "ord": 12}, {"t": "التعاقد مع مقاول معتمد", "st": "متوقف", "who": "", "date": "", "before": "قبل بدء التنفيذ", "note": "شرط في رخصة البناء", "att": [], "ord": 6}, {"t": "التأكد من العزل الحراري وإصدار شهادته", "st": "لم يبدأ", "who": "", "date": "", "before": "قبل طلب الكهرباء", "note": "شرط إلزامي للمباني الجديدة ومطلوب لتوصيل الكهرباء. ما فيه مستند يأكد تنفيذه", "att": [], "ord": 9}, {"t": "تقديم طلب توصيل الكهرباء (الشركة السعودية للكهرباء)", "st": "لم يبدأ", "who": "", "date": "", "before": "بدري لأنه ياخذ وقت", "note": "من خدمات المشتركين ← طلب توصيل خدمة كهربائية. يحتاج رخصة سارية وشهادة العزل الحراري. مرتبط ببند «تقديم طلب عداد الكهرباء». للاستفسار 920001100", "att": [], "ord": 10}, {"t": "تقديم طلب توصيل المياه والصرف (شركة المياه الوطنية)", "st": "لم يبدأ", "who": "", "date": "", "before": "بدري لأنه ياخذ وقت", "note": "يحتاج: رخصة البناء، صك الملكية، رسم يوضح موقع الخزان ومخرج الصرف، هويات الملاك، سداد المديونيات، توقيع الاتفاقية. مرتبط ببند «تقديم طلب عداد المياه»", "att": [], "ord": 11}, {"t": "تنظيف الموقع من مخلفات البناء", "st": "تم", "who": "", "date": "2026-12-19", "before": "قبل تنشيط الرخصة", "note": "مطلوب من البلدية لتنشيط الرخصة، وكذلك قبل شهادة الإشغال · 19 ديسمبر: دُفع 100 لعامل النظافة", "att": [], "ord": 1}, {"t": "إطلاق التيار الكهربائي الكامل", "st": "لم يبدأ", "who": "", "date": "", "before": "بعد شهادة الإشغال", "note": "حسب الرخصة، الإشغال شرط لإطلاق التيار الكلي", "att": [], "ord": 13}, {"t": "إعادة تركيب الشينكو حول الموقع", "st": "تم", "who": "", "date": "2026-12-20", "before": "قبل تنشيط الرخصة", "note": "مطلوب من البلدية لتنشيط الرخصة · 20 ديسمبر: اكتمل التركيب، والحداد استلم كامل المبلغ 600", "att": [], "ord": 2}, {"t": "استخراج صورة الصك الإلكتروني", "st": "تم", "who": "سليمان", "date": "2026-11-25", "before": "لطلب نقل التأمين، وطلبات الكهرباء والمياه", "note": "من منصة ناجز بحساب المالك (سليمان)", "att": [], "ord": 3}], "docs": [{"title": "مخططات المبنى (4 لوحات)", "cat": "مخططات", "date": "2026-11-24", "note": "المسقط الأفقي للدور الأرضي، سقف الدور الأرضي، الأساسات والأعمدة، الدرج والبلاطات. ثلاث وحدات أمامية ووحدة خلفية على أرض 20×45 م. · النسخة الأصلية محفوظة لدى أسامة", "att": []}, {"title": "عرض سعر تشطيب كامل (116,184.5 ريال شامل الضريبة)", "cat": "عروض أسعار", "date": "2026-11-24", "note": "فيه صور الموقع والكروكي وجدول الكميات. ما يوضح هل هو لاستراحة وحدة أو للأربع. · النسخة الأصلية محفوظة لدى أسامة", "att": []}, {"title": "رخصة البناء (نقل ملكية رخصة بناء)", "cat": "رخص وتصاريح", "date": "2026-11-24", "note": "باسم سليمان عبيد الشمري. أربع وحدات سكنية دور أرضي، مسطح البناء 449.25 م² والسور 150.86 م. صادرة 1446/09/09 وتنتهي 1449/09/09. تشترط مكتب هندسي مشرف ومقاول معتمد وتأمين عيوب خفية قبل البدء، وعزل حراري حسب الكود، وشهادة إشغال لإطلاق التيار الكهربائي الكلي. · النسخة الأصلية محفوظة لدى أسامة", "att": []}, {"title": "وثيقة تأمين العيوب الخفية", "cat": "رخص وتصاريح", "date": "2026-11-24", "note": "رقم الوثيقة 239463، مدتها 10 سنوات. المقاول المنفذ: شركة تعمير وإنشاء للمقاولات. الوثيقة باسم المالك السابق، ويلزم التأكد من نقلها أو تحديثها. · النسخة الأصلية محفوظة لدى أسامة", "att": []}, {"title": "شهادة ضمان العزل المائي للسطح", "cat": "ضمانات", "date": "2025-07-24", "note": "عزل مائي للسطح بمساحة 495 م² نوع الجزيرة برو، ضمان 10 سنوات من تاريخ التسليم (حتى 2035 تقريباً). المنفذ: مؤسسة حميدة حميد سعود الرشيدي للصيانة والنظافة. لا يشمل التهريب من صبة الميول بعد الاختبار أو أي عمل بعد العزل. باسم المالك السابق. · النسخة الأصلية محفوظة لدى أسامة", "att": []}, {"title": "شهادة ضمان منتج العزل (إيزوماكس)", "cat": "ضمانات", "date": "", "note": "ضمان المصنع على لفائف الجزيرة برو بوليستر 10 سنوات ضد عيوب التصنيع من تاريخ الفاتورة. · النسخة الأصلية محفوظة لدى أسامة", "att": []}, {"title": "النشرة الفنية لمادة العزل", "cat": "ضمانات", "date": "", "note": "لفائف بيتومين معدل APP بسماكة 4 مم مدعمة بالبوليستر. · النسخة الأصلية محفوظة لدى أسامة", "att": []}, {"title": "صك تسجيل الملكية (السجل العقاري)", "cat": "رخص وتصاريح", "date": "2026-07-19", "note": "باسم سليمان عبيد سليمان الشمري بنسبة 100%. قطعة 1481 مخطط 940 حي الرصف، المساحة 896 م²، الاستعمال مختلط. حالة العقار في الصك «أرض فضاء». يمكن التحقق منه عبر السجل العقاري. · النسخة الأصلية محفوظة لدى أسامة", "att": []}], "site": {"map": "https://maps.app.goo.gl/J5tjoew45W7dCbCE7", "lat": "27.4435370", "lng": "41.5999834", "area": "حي الرصف، حائل"}}</script>
+<footer><div class="wrap">بيانات المشروع تُدار من هذه الصفحة. أي تعديل ينشره صاحب الصفحة يظهر لكل من يفتحها.</div></footer>
+
+<script id="app">
+{
+const TPL=document.documentElement.cloneNode(true);
+const STAGES=["التجهيز والطلبات","التمديدات","فحص التمديدات والعزل","أسقف الجبس","النوافذ والأبواب الخارجية","البلاط والرخام","الدهانات","التركيبات النهائية","الأعمال الخارجية","التوصيل والاستلام"];
+const SECS=["تجهيز وتسعير","أعمال مدنية ولياسة","عزل","كهرباء","سباكة وصرف","تكييف","بلاط ورخام","جبس ودهانات","أبواب ونوافذ","مطبخ ودورات مياه","واجهات وأسوار","حوش وجلسات خارجية"];
+const STS=["لم يبدأ","جاري","متوقف","منجز","ملغي"];
+let S;try{S=JSON.parse(document.getElementById("state").textContent)}catch(e){S={items:[],exps:[],cons:[],funds:[],prices:[],log:[]}}
+["items","exps","cons","funds","prices","quotes","log","tasks","docs"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+const ORIG=JSON.stringify(S);
+let CAN=false,PREVIEW=false,ART=null,ASSETS=null,DIRTY=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nn=v=>{const x=typeof v==="number"?v:parseFloat(String(v??"").replace(/,/g,""));return isFinite(x)?x:0};
+const money=n=>Math.round(n).toLocaleString("en-US");
+const pc=x=>Math.round(x*100);
+const DONE=s=>s==="منجز"||s==="ملغي";
+const stCls=s=>({"منجز":"s-done","جاري":"s-go","متوقف":"s-stop","ملغي":"s-cancel"}[s]||"s-none");
+const cost=i=>nn(i.qty)*nn(i.price);
+const fmtDay=d=>{const x=new Date(String(d)+"T12:00:00");return isNaN(x)?String(d||""):x.toLocaleDateString("ar-SA-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})};
+const editing=()=>CAN&&!PREVIEW;
+function readiness(it){if(DONE(it.st))return "done";const blk=S.items.some(o=>nn(o.no)<=nn(it.after)&&!DONE(o.st));if(!blk)return it.st==="جاري"?"going":it.st==="متوقف"?"stop":"ready";return it.st==="جاري"?"early":it.st==="متوقف"?"stop":"wait"}
+const RLAB={done:["—",""],ready:["جاهز","r-ready"],going:["جاري","r-ready"],wait:["انتظر","r-wait"],early:["بدأ قبل وقته","r-early"],stop:["متوقف","r-early"]};
+const paidTo=n=>S.exps.filter(e=>e.who===n).reduce((s,e)=>s+nn(e.amt),0);
+const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const APP=()=>S.quotes.filter(q=>q.st==="معتمد");
+const qById=id=>S.quotes.find(q=>q.id&&q.id===id);
+const qPaid=q=>S.exps.filter(e=>e.qid&&e.qid===q.id).reduce((s,e)=>s+nn(e.amt),0);
+function qProg(q){const its=S.items.filter(i=>(q.items||[]).includes(i.item)&&i.st!=="ملغي");return its.length?its.reduce((s,i)=>s+nn(i.prog),0)/its.length:null}
+const agreement=n=>APP().filter(q=>q.who===n).reduce((s,q)=>s+nn(q.amt),0)+nn((S.cons.find(c=>c.name===n)||{}).agr);
+const conNames=()=>[...new Set(S.cons.map(c=>c.name).concat(APP().map(q=>q.who)).filter(Boolean))];
+
+function stats(){
+ const act=S.items.filter(i=>i.st!=="ملغي"),tc=act.reduce((s,i)=>s+cost(i),0);
+ const overall=act.length?(tc>0?act.reduce((s,i)=>s+nn(i.prog)*cost(i),0)/tc:act.reduce((s,i)=>s+nn(i.prog),0)/act.length):0;
+ const stages=STAGES.map((name,k)=>{const no=k+1,all=S.items.filter(i=>nn(i.no)===no),a=all.filter(i=>i.st!=="ملغي"),done=a.filter(i=>i.st==="منجز").length;return {no,name,all,n:a.length,done,p:a.length?a.reduce((s,i)=>s+nn(i.prog),0)/a.length:0}});
+ const rec=S.funds.reduce((s,f)=>s+nn(f.amt),0),sp=S.exps.reduce((s,e)=>s+nn(e.amt),0),conRem=conNames().reduce((s,n)=>s+Math.max(0,agreement(n)-paidTo(n)),0),commit=APP().reduce((s,q)=>s+nn(q.amt),0);
+ return {act,tc,overall,stages,cur:stages.find(s=>s.n>0&&s.done<s.n),rec,sp,bal:rec-sp,conRem,commit};
+}
+const fig=(l,v,neg,unit)=>'<div class="fg"><span>'+l+'</span><div class="num'+(neg?" neg":"")+'">'+esc(v)+(unit?' <small>'+unit+'</small>':'')+'</div></div>';
+
+function renderOverview(T){
+ $("big").innerHTML=pc(T.overall)+"<small>%</small>";$("bigBar").style.width=pc(T.overall)+"%";
+ const dn=T.act.filter(i=>i.st==="منجز").length;
+ $("lead").innerHTML=T.cur?"المرحلة الحالية: <b>"+esc(T.cur.no+". "+T.cur.name)+"</b> · "+dn+" من "+T.act.length+" بند منجز":"<b>كل المراحل مكتملة</b>";
+ $("sky").innerHTML=T.stages.map(s=>'<div class="col'+(s===T.cur?" cur":"")+'" title="'+esc(s.name)+'"><span class="pct">'+pc(s.p)+'%</span><div class="tower"><i style="height:'+pc(s.p)+'%"></i></div><span class="sn">'+s.no+'</span><span class="nm">'+esc(s.name)+'</span></div>').join("");
+ $("figs").innerHTML=fig("المبالغ المستلمة",money(T.rec),0,"ر.س")+fig("المصروف",money(T.sp),0,"ر.س")+fig("الرصيد المتبقي",money(T.bal),T.bal<0,"ر.س")+fig("المتبقي للمقاولين",money(T.conRem),0,"ر.س")+fig("العقود المعتمدة",money(T.commit),0,"ر.س");
+ const R=S.items.map(i=>({i,r:readiness(i)})),rd=R.filter(x=>x.r==="ready"),go=R.filter(x=>["going","early","stop"].includes(x.r));
+ $("nReady").textContent=rd.length+" بند";$("nGo").textContent=go.length+" بند";
+ $("ready").innerHTML=rd.length?rd.map(x=>'<li><span>'+esc(x.i.item)+'</span><small>مرحلة '+esc(x.i.no)+'</small></li>').join(""):'<li class="empty">ما فيه بنود جاهزة حالياً</li>';
+ $("going").innerHTML=go.length?go.map(x=>'<li><span>'+esc(x.i.item)+'</span><span class="pill '+(x.r==="going"?"s-go":"s-stop")+'">'+RLAB[x.r][0]+(x.r==="going"&&nn(x.i.prog)?" "+pc(nn(x.i.prog))+"%":"")+'</span></li>').join(""):'<li class="empty">ما فيه شغل جاري الحين</li>';
+ const L=sortedLog();$("lastLog").innerHTML=L.length?entryHTML(L[0].e,L[0].i,false):'<p class="empty">ما فيه تحديثات بعد.</p>';
+}
+
+function renderItems(){
+ const ed=editing();let h='<thead><tr><th>البند</th><th>الحالة</th><th class="n">الإنجاز</th><th>جاهز؟</th><th>المنفذ</th><th class="n">التكلفة</th><th>ملاحظات</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>';
+ STAGES.forEach((name,k)=>{const no=k+1,rows=S.items.map((it,idx)=>({it,idx})).filter(x=>nn(x.it.no)===no);if(!rows.length)return;
+  const a=rows.filter(x=>x.it.st!=="ملغي"),d=a.filter(x=>x.it.st==="منجز").length;
+  h+='<tr class="grp"><td colspan="'+(ed?8:7)+'">'+no+'. '+esc(name)+'<span>'+d+' من '+a.length+' منجز</span></td></tr>';
+  rows.forEach(({it,idx})=>{const r=readiness(it),c=cost(it);
+   h+='<tr><td data-l="البند">'+esc(it.item)+'</td><td data-l="الحالة">'+(ed?'<select class="inl" data-st="'+idx+'" aria-label="الحالة">'+STS.map(s=>'<option'+(s===it.st?" selected":"")+'>'+s+'</option>').join("")+'</select>':'<span class="pill '+stCls(it.st)+'">'+esc(it.st)+'</span>')+'</td><td class="n" data-l="الإنجاز">'+pc(nn(it.prog))+'%</td><td data-l="جاهز؟" class="'+RLAB[r][1]+'">'+RLAB[r][0]+'</td><td data-l="المنفذ">'+esc(it.exec||"—")+'</td><td class="n" data-l="التكلفة">'+(c?money(c):"—")+'</td><td class="note" data-l="ملاحظات">'+esc(it.notes||"")+'</td>'+(ed?'<td><button class="btn ghost sm" type="button" data-edit="items:'+idx+'">تعديل</button></td>':'')+'</tr>'});
+ });
+ $("tItems").innerHTML=h+'</tbody>';
+}
+
+function renderMoney(T){
+ const ed=editing(),eb=(k,i)=>ed?'<td><button class="btn ghost sm" type="button" data-edit="'+k+':'+i+'">تعديل</button></td>':'';
+ $("mfigs").innerHTML=fig("المبالغ المستلمة",money(T.rec),0,"ر.س")+fig("المصروف",money(T.sp),0,"ر.س")+fig("الرصيد المتبقي",money(T.bal),T.bal<0,"ر.س")+fig("المتبقي للمقاولين",money(T.conRem),0,"ر.س")+fig(T.bal-T.conRem<0?"يلزم تمويل إضافي":"يتبقى بعد سداد المقاولين",money(Math.abs(T.bal-T.conRem)),T.bal-T.conRem<0,"ر.س");
+ const pay={"سليمان":0,"أسامة":0};S.funds.forEach(f=>pay[f.payer||"غير محدد"]=(pay[f.payer||"غير محدد"]||0)+nn(f.amt));
+ const pm=Math.max(1,...Object.values(pay));
+ $("payers").innerHTML=Object.keys(pay).map(k=>'<div class="prow"><span>'+esc(k)+'</span><span class="bar"><i style="width:'+(pay[k]/pm*100)+'%"></i></span><span>'+money(pay[k])+' ر.س</span></div>').join("");
+ $("tFunds").innerHTML=S.funds.length?'<thead><tr><th>التاريخ</th><th>الدافع</th><th class="n">المبلغ</th><th>ملاحظات</th><th>المرفق</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>'+S.funds.map((f,i)=>({f,i})).sort((a,b)=>String(b.f.date).localeCompare(String(a.f.date))).map(({f,i})=>'<tr><td data-l="التاريخ" style="white-space:nowrap">'+esc(f.date)+'</td><td data-l="الدافع">'+esc(f.payer)+'</td><td class="n" data-l="المبلغ">'+money(nn(f.amt))+'</td><td class="note" data-l="ملاحظات">'+esc(f.note||"")+'</td><td data-l="المرفق">'+attHTML(f.att)+'</td>'+eb("funds",i)+'</tr>').join("")+'</tbody>':'<tbody><tr><td class="empty">ما فيه مبالغ مسجلة بعد</td></tr></tbody>';
+ const CN=conNames();
+ $("tCons").innerHTML=CN.length?'<thead><tr><th>المقاول</th><th>التخصص</th><th class="n">المعتمد</th><th class="n">المدفوع</th><th class="n">المتبقي</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>'+CN.map(n=>{const i=S.cons.findIndex(c=>c.name===n),c=S.cons[i]||{name:n},a=agreement(n),p=paidTo(n),r=a-p;return '<tr><td data-l="المقاول">'+esc(n)+(ed&&c.phone?'<br><small class="msg">'+esc(c.phone)+'</small>':'')+'</td><td data-l="التخصص">'+esc(Array.isArray(c.spec)?c.spec.join("، "):(c.spec||"—"))+'</td><td class="n" data-l="المعتمد">'+money(a)+'</td><td class="n" data-l="المدفوع">'+money(p)+'</td><td class="n" data-l="المتبقي" style="'+(r<0?"color:var(--bad)":"")+'">'+money(r)+'</td>'+(ed?(i>=0?'<td><button class="btn ghost sm" type="button" data-edit="cons:'+i+'">تعديل</button></td>':'<td><button class="btn ghost sm" type="button" data-newcon="'+esc(n)+'">تسجيل بياناته</button></td>'):'')+'</tr>'}).join("")+'</tbody>':'<tbody><tr><td class="empty">ما فيه مقاولين بعد. سجّل عرض واعتمده، أو أضف مقاول.</td></tr></tbody>';
+ $("tExps").innerHTML=S.exps.length?'<thead><tr><th>التاريخ</th><th>البيان</th><th>القسم</th><th>المقاول / المورد</th><th class="n">المبلغ</th><th>الدفع</th><th>المرفق</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>'+S.exps.map((e,i)=>({e,i})).sort((a,b)=>String(b.e.date).localeCompare(String(a.e.date))).map(({e,i})=>'<tr><td data-l="التاريخ" style="white-space:nowrap">'+esc(e.date)+'</td><td data-l="البيان">'+esc(e.desc)+'</td><td data-l="القسم">'+esc(e.sec)+'</td><td data-l="المقاول">'+esc(e.who)+'</td><td class="n" data-l="المبلغ">'+money(nn(e.amt))+'</td><td data-l="الدفع">'+esc(e.method||"")+'</td><td data-l="المرفق">'+attHTML(e.att)+'</td>'+eb("exps",i)+'</tr>').join("")+'</tbody>':'<tbody><tr><td class="empty">ما فيه مصروفات مسجلة بعد</td></tr></tbody>';
+}
+
+const qCls=s=>({"معتمد":"s-done","مرفوض":"s-cancel"}[s]||"s-go");
+function renderQuotes(T){
+ const ed=editing(),ap=APP(),paidAp=ap.reduce((s,q)=>s+qPaid(q),0);
+ $("qfigs").innerHTML=fig("العقود المعتمدة",money(T.commit),0,"ر.س")+fig("المدفوع عليها",money(paidAp),0,"ر.س")+fig("المتبقي عليها",money(T.commit-paidAp),0,"ر.س")+fig("عروض بانتظار القرار",String(S.quotes.filter(q=>q.st==="معروض").length),0,"");
+ const L=S.quotes.map((q,i)=>({q,i})).sort((a,b)=>({"معتمد":0,"معروض":1,"مرفوض":2}[a.q.st]-{"معتمد":0,"معروض":1,"مرفوض":2}[b.q.st])||String(b.q.date).localeCompare(String(a.q.date)));
+ $("tQuotes").innerHTML=L.length?'<thead><tr><th>المقاول</th><th>نطاق العمل</th><th>الحالة</th><th class="n">المبلغ</th><th class="n">المدفوع</th><th class="n">المتبقي</th><th>الدفع / الإنجاز</th><th>المرفق</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>'+L.map(({q,i})=>{const isA=q.st==="معتمد",p=isA?qPaid(q):0,pr=qProg(q),pp=nn(q.amt)?p/nn(q.amt):0,warn=isA&&pr!=null&&pp>pr+0.1;
+  const prog=isA?(pc(pp)+'% مدفوع'+(pr!=null?' · '+pc(pr)+'% إنجاز':'')+(warn?'<br><span class="r-early">الدفع أعلى من الإنجاز</span>':'')):'—';
+  const acts=ed?'<td style="white-space:nowrap">'+(q.st==="معروض"?'<button class="btn sm" type="button" data-approve="'+i+'">اعتماد</button> ':'')+(isA?'<button class="btn sm" type="button" data-pay="'+i+'">تسجيل دفعة</button> ':'')+'<button class="btn ghost sm" type="button" data-edit="quotes:'+i+'">تعديل</button></td>':'';
+  return '<tr><td data-l="المقاول">'+esc(q.who||"—")+'</td><td data-l="نطاق العمل">'+esc(q.scope||"")+((q.items||[]).length?'<br><small class="msg">'+(q.items.length)+' بند مرتبط</small>':'')+'</td><td data-l="الحالة"><span class="pill '+qCls(q.st)+'">'+esc(q.st)+'</span></td><td class="n" data-l="المبلغ">'+money(nn(q.amt))+'</td><td class="n" data-l="المدفوع">'+(isA?money(p):"—")+'</td><td class="n" data-l="المتبقي">'+(isA?money(nn(q.amt)-p):"—")+'</td><td data-l="الدفع / الإنجاز" style="font-size:14px">'+prog+'</td><td data-l="المرفق">'+attHTML(q.att)+'</td>'+acts+'</tr>'}).join("")+'</tbody>':'<tbody><tr><td class="empty">ما فيه عروض مسجلة بعد</td></tr></tbody>';
+}
+const TST=["لم يبدأ","تحت الإجراء","تم","متوقف"];
+const tCls=s=>({"تم":"s-done","تحت الإجراء":"s-go","متوقف":"s-stop"}[s]||"s-none");
+const tOrder=s=>({"تحت الإجراء":0,"متوقف":1,"لم يبدأ":2,"تم":3}[s]??2);
+function renderTasks(){
+ const ed=editing(),L=S.tasks.map((t,i)=>({t,i})).sort((a,b)=>(a.t.st==="تم")-(b.t.st==="تم")||(a.t.ord??99)-(b.t.ord??99));
+ $("ovTasks").innerHTML=L.length?L.map(({t})=>'<li><span>'+esc(t.t)+(t.note?'<br><small class="wrap">'+esc(t.note)+'</small>':'')+'</span><span class="pill '+tCls(t.st)+'">'+esc(t.st)+'</span></li>').join(""):'<li class="empty">ما فيه مهام بعد</li>';
+ $("tTasks").innerHTML=L.length?'<thead><tr><th>#</th><th>المهمة</th><th>الحالة</th><th>المسؤول</th><th>مطلوبة</th><th>التاريخ</th><th>ملاحظات</th><th>المرفق</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>'+L.map(({t,i})=>'<tr><td data-l="#">'+(t.ord!=null?esc(t.ord):'')+'</td><td data-l="المهمة">'+esc(t.t)+'</td><td data-l="الحالة">'+(ed?'<select class="inl" data-tst="'+i+'" aria-label="الحالة">'+TST.map(s=>'<option'+(s===t.st?" selected":"")+'>'+s+'</option>').join("")+'</select>':'<span class="pill '+tCls(t.st)+'">'+esc(t.st)+'</span>')+'</td><td data-l="المسؤول">'+esc(t.who||"—")+'</td><td data-l="مطلوبة">'+esc(t.before||"—")+'</td><td data-l="التاريخ" style="white-space:nowrap">'+esc(t.date||"—")+'</td><td class="note" data-l="ملاحظات">'+esc(t.note||"")+'</td><td data-l="المرفق">'+attHTML(t.att)+'</td>'+(ed?'<td><button class="btn ghost sm" type="button" data-edit="tasks:'+i+'">تعديل</button></td>':'')+'</tr>').join("")+'</tbody>':'<tbody><tr><td class="empty">ما فيه مهام بعد</td></tr></tbody>';
+}
+const DCATS=["مخططات","رخص وتصاريح","ضمانات","عروض أسعار","عقود","فواتير","أخرى"];
+function renderDocs(){
+ const ed=editing(),L=S.docs.map((d,i)=>({d,i})).sort((a,b)=>DCATS.indexOf(a.d.cat)-DCATS.indexOf(b.d.cat)||String(b.d.date).localeCompare(String(a.d.date)));
+ $("tDocs").innerHTML=L.length?'<thead><tr><th>المستند</th><th>التصنيف</th><th>التاريخ</th><th>الملف</th><th>ملاحظات</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>'+L.map(({d,i})=>'<tr><td data-l="المستند">'+esc(d.title)+'</td><td data-l="التصنيف"><span class="pill s-none">'+esc(d.cat||"أخرى")+'</span></td><td data-l="التاريخ" style="white-space:nowrap">'+esc(d.date||"—")+'</td><td data-l="الملف">'+attHTML(d.att)+'</td><td class="note" data-l="ملاحظات">'+esc(d.note||"")+'</td>'+(ed?'<td><button class="btn ghost sm" type="button" data-edit="docs:'+i+'">تعديل</button></td>':'')+'</tr>').join("")+'</tbody>':'<tbody><tr><td class="empty">ما فيه مستندات بعد</td></tr></tbody>';
+}
+function renderLoc(){const st=S.site||{},u=String(st.map||"");const ok=/^https:\/\//.test(u);$("hdrMap").hidden=!ok;if(ok)$("hdrMap").href=u;$("locCard").hidden=!ok;if(!ok)return;$("locBtn").href=u;$("locTxt").textContent=(st.area?st.area+" · ":"")+(st.lat&&st.lng?st.lat+"، "+st.lng:"")}
+function renderPrices(){
+ const ed=editing();
+ $("tPrices").innerHTML=S.prices.length?'<thead><tr><th>البند</th><th>الخيار / المورد</th><th class="n">سعر المتر</th><th>يشمل المواد؟</th><th>ملاحظات</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>'+S.prices.map((p,i)=>'<tr><td data-l="البند">'+esc(p.item)+'</td><td data-l="الخيار">'+esc(p.opt)+'</td><td class="n" data-l="السعر">'+money(nn(p.price))+' ر.س</td><td data-l="يشمل المواد؟">'+esc(p.mat)+'</td><td class="note" data-l="ملاحظات">'+esc(p.note||"")+'</td>'+(ed?'<td><button class="btn ghost sm" type="button" data-edit="prices:'+i+'">تعديل</button></td>':'')+'</tr>').join("")+'</tbody>':'<tbody><tr><td class="empty">ما فيه أسعار بعد</td></tr></tbody>';
+}
+
+const imgSrc=id=>{id=String(id||"");if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(id))return id;if(/^[A-Za-z0-9_-]{8,64}$/.test(id))return id+".jpg";return null};
+const sortedLog=()=>S.log.map((e,i)=>({e,i})).sort((a,b)=>String(b.e.d).localeCompare(String(a.e.d))||b.i-a.i);
+function entryHTML(e,i,del){const im=(e.imgs||[]).map(imgSrc).filter(Boolean);return '<article class="entry"><header><time>'+esc(fmtDay(e.d))+'</time>'+(del?'<button class="btn danger sm" type="button" data-dellog="'+i+'">حذف</button>':'')+'</header>'+(e.t?'<p>'+esc(e.t)+'</p>':'')+(im.length?'<div class="thumbs">'+im.map(s=>'<button type="button" data-src="'+esc(s)+'"><img loading="lazy" alt="صورة من الموقع" src="'+esc(s)+'"></button>').join("")+'</div>':'')+'</article>'}
+function renderLog(){const L=sortedLog();$("feed").innerHTML=L.length?L.map(({e,i})=>entryHTML(e,i,editing())).join(""):'<div class="card empty">ما فيه تحديثات منشورة بعد.</div>'}
+
+function markEmpty(){document.querySelectorAll(".stack td").forEach(td=>{const t=td.textContent.trim();td.classList.toggle("e",(t===""||t==="—")&&!td.querySelector("select,button,a,img"))})}
+function renderAll(){
+ const T=stats();renderOverview(T);renderItems();renderMoney(T);renderQuotes(T);renderTasks();renderDocs();renderLoc();renderPrices();renderLog();
+ document.querySelectorAll(".ed").forEach(el=>el.hidden=!editing());
+ $("prevBtn").hidden=!CAN;$("prevBtn").textContent=PREVIEW?"رجوع لوضع التعديل":"عرض كما يراه سليمان";
+ $("edbar").hidden=!(DIRTY&&CAN);
+ const u=S.updated?new Date(S.updated):null;$("upd").textContent=u&&!isNaN(u)?"آخر تحديث "+u.toLocaleString("ar-SA-u-nu-latn",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
+ markEmpty();
+}
+const VIEWS=["overview","tasks","docs","items","money","log","prices"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"overview";VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v))}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
+route();renderAll();
+
+/* forms */
+const F={
+ items:{t:"البند",f:[["item","البند","text"],["no","المرحلة","sel",STAGES.map((s,k)=>[k+1,(k+1)+". "+s])],["st","الحالة","sel",STS],["prog","نسبة الإنجاز %","pct"],["sec","القسم","sel",SECS],["after","يبدأ بعد مرحلة","sel",[[0,"بدون شرط"]].concat(STAGES.slice(0,9).map((s,k)=>[k+1,(k+1)+". "+s]))],["exec","المنفذ","text"],["qty","الكمية (للأربع)","num"],["unit","الوحدة","text"],["price","سعر الوحدة","num"],["end","الانتهاء المخطط","date"],["notes","ملاحظات","area"]],blank:()=>({no:1,item:"",st:"لم يبدأ",prog:0,sec:SECS[0],after:0,exec:"",qty:null,unit:"",price:null,end:"",notes:""})},
+ exps:{t:"المصروف",f:[["date","التاريخ","date"],["amt","المبلغ","num"],["desc","البيان","text"],["who","المقاول / المورد","who"],["qid","مقابل عرض معتمد","qsel"],["sec","القسم","sel",SECS],["method","طريقة الدفع","sel",["تحويل","نقدي","آجل"]],["note","ملاحظات","area"],["att","المرفقات (صورة الحوالة أو الفاتورة، صورة أو PDF)","file"]],blank:()=>({date:today(),amt:null,desc:"",who:"",sec:SECS[0],method:"تحويل",note:"",att:[],qid:""})},
+ cons:{t:"المقاول",f:[["name","الاسم","text"],["spec","التخصصات (اختر واحد أو أكثر)","multi",SECS],["phone","الجوال","text"],["note","ملاحظات","area"]],blank:()=>({name:"",spec:[],phone:"",agr:null,note:""})},
+ funds:{t:"المبلغ المستلم",f:[["date","التاريخ","date"],["payer","الدافع","sel",["سليمان","أسامة"]],["amt","المبلغ","num"],["note","ملاحظات","area"],["att","المرفقات (صورة الحوالة، صورة أو PDF)","file"]],blank:()=>({date:today(),payer:"سليمان",amt:null,note:"",att:[]})},
+ docs:{t:"المستند",f:[["title","اسم المستند","text"],["cat","التصنيف","sel",["مخططات","رخص وتصاريح","ضمانات","عروض أسعار","عقود","فواتير","أخرى"]],["date","التاريخ","date"],["att","الملف (PDF أو صورة)","file"],["note","ملاحظات","area"]],blank:()=>({title:"",cat:"أخرى",date:today(),att:[],note:""})},
+ tasks:{t:"المهمة",f:[["t","المهمة","text"],["ord","الترتيب","num"],["st","الحالة","sel",["لم يبدأ","تحت الإجراء","تم","متوقف"]],["who","المسؤول","text"],["before","مطلوبة","text"],["date","التاريخ","date"],["note","ملاحظات","area"],["att","المرفقات (مثل الرخصة أو المخططات)","file"]],blank:()=>({t:"",st:"لم يبدأ",who:"",date:"",before:"",note:"",att:[]})},
+ quotes:{t:"العرض",f:[["who","المقاول","who"],["scope","نطاق العمل","text"],["amt","المبلغ الإجمالي","num"],["st","الحالة","sel",["معروض","معتمد","مرفوض"]],["date","تاريخ العرض","date"],["items","البنود المشمولة (لمقارنة الدفع بالإنجاز)","items"],["note","ملاحظات","area"],["att","المرفقات (العرض أو العقد)","file"]],blank:()=>({id:"",who:"",scope:"",amt:null,st:"معروض",date:today(),items:[],note:"",att:[]})},
+ prices:{t:"السعر",f:[["item","البند","text"],["opt","الخيار / المورد","text"],["price","السعر","num"],["mat","يشمل المواد؟","sel",["نعم","لا","غير محدد"]],["note","ملاحظات","area"]],blank:()=>({item:"",opt:"",price:null,mat:"غير محدد",note:""})}
+};
+function today(){return new Date(Date.now()+3*3600e3).toISOString().slice(0,10)}
+let CUR=null;
+function openForm(kind,idx,preset){
+ const sc=F[kind],rec=idx==null?Object.assign(sc.blank(),preset||{}):S[kind][idx];CUR={kind,idx};
+ $("dTitle").textContent=(idx==null?"إضافة ":"تعديل ")+sc.t;
+ $("dMsg").textContent="";$("dDel").hidden=idx==null;$("dDel").textContent="حذف";delete $("dDel").dataset.ok;
+ const names=[...new Set(S.cons.map(c=>c.name).filter(Boolean))];
+ $("dFields").innerHTML=sc.f.map(([k,l,t,o])=>{const v=rec[k],id="f_"+k;let inp;
+  if(t==="sel")inp='<select id="'+id+'">'+o.map(x=>{const val=Array.isArray(x)?x[0]:x,lab=Array.isArray(x)?x[1]:x;return '<option value="'+esc(val)+'"'+(String(val)===String(v)?" selected":"")+'>'+esc(lab)+'</option>'}).join("")+'</select>';
+  else if(t==="multi"){const cur=Array.isArray(v)?v:(v?[v]:[]);inp='<div class="checks" id="'+id+'" role="group">'+o.map(x=>'<label><input type="checkbox" value="'+esc(x)+'"'+(cur.includes(x)?" checked":"")+'>'+esc(x)+'</label>').join("")+'</div>';return '<div class="fl"><span>'+l+'</span>'+inp+'</div>'}
+  else if(t==="file"){const cur=Array.isArray(v)?v:[];inp='<div class="attl" id="'+id+'">'+cur.map((a,j)=>'<label><input type="checkbox" data-keep="'+j+'" checked>'+(a.k==="pdf"?"ملف PDF ":"صورة ")+(j+1)+'</label>').join("")+'<input type="file" id="'+id+'_new" accept="image/*,application/pdf" multiple></div>';return '<div class="fl"><span>'+l+'</span>'+inp+'</div>'}
+  else if(t==="items"){const cur=Array.isArray(v)?v:[];inp='<div class="checks" id="'+id+'" style="grid-template-columns:minmax(0,1fr);max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px">'+S.items.map(it=>'<label><input type="checkbox" value="'+esc(it.item)+'"'+(cur.includes(it.item)?" checked":"")+'>'+esc(it.no+". "+it.item)+'</label>').join("")+'</div>';return '<div class="fl"><span>'+l+'</span>'+inp+'</div>'}
+  else if(t==="qsel"){const opts=[["","بدون (مصروف عام أو مورد)"]].concat(APP().filter(q=>q.id).map(q=>[q.id,(q.who||"")+" · "+(q.scope||"")+" ("+money(nn(q.amt))+")"]));inp='<select id="'+id+'">'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(v||"")?" selected":"")+'>'+esc(o[1])+'</option>').join("")+'</select>'}
+  else if(t==="area")inp='<textarea id="'+id+'">'+esc(v||"")+'</textarea>';
+  else if(t==="pct")inp='<input id="'+id+'" type="number" inputmode="numeric" min="0" max="100" step="5" value="'+pc(nn(v))+'">';
+  else if(t==="num")inp='<input id="'+id+'" type="number" inputmode="decimal" step="any" value="'+(v==null||v===""?"":esc(v))+'">';
+  else if(t==="date")inp='<input id="'+id+'" type="date" value="'+esc(v||"")+'">';
+  else if(t==="who")inp='<input id="'+id+'" list="whoList" value="'+esc(v||"")+'" autocomplete="off"><datalist id="whoList">'+names.map(n=>'<option value="'+esc(n)+'">').join("")+'</datalist>';
+  else inp='<input id="'+id+'" type="text" value="'+esc(v||"")+'">';
+  return '<label class="fl" for="'+id+'">'+l+inp+'</label>'}).join("");
+ try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}
+}
+function closeForm(){try{$("dlg").close()}catch(e){$("dlg").removeAttribute("open")}CUR=null}
+function markDirty(){DIRTY=JSON.stringify(S)!==ORIG;renderAll()}
+$("dForm").addEventListener("submit",async ev=>{ev.preventDefault();if(!CUR)return;$("dMsg").textContent="";const sc=F[CUR.kind],rec=CUR.idx==null?sc.blank():{...S[CUR.kind][CUR.idx]};
+ for(const [k,,t] of sc.f){const el=$("f_"+k);if(!el)continue;if(t==="multi"||t==="items"){rec[k]=[...el.querySelectorAll("input:checked")].map(x=>x.value);continue}
+  if(t==="file"){const old=Array.isArray(rec[k])?rec[k]:[];const kept=[...el.querySelectorAll("input[data-keep]:checked")].map(x=>old[+x.dataset.keep]).filter(Boolean);const files=[...($("f_"+k+"_new").files||[])];const ok=$("dOk");ok.disabled=true;const added=[];for(let j=0;j<files.length;j++){$("dMsg").textContent="رفع المرفق "+(j+1)+" من "+files.length+"…";const a=await saveAtt(files[j]);if(!a.ok){$("dMsg").textContent=a.err;ok.disabled=false;return}added.push(a.att)}ok.disabled=false;rec[k]=kept.concat(added);continue}let v=el.value;
+  if(t==="pct")v=Math.max(0,Math.min(100,nn(v)))/100;else if(t==="num")v=v===""?null:nn(v);else if(k==="no"||k==="after")v=nn(v);else v=v.trim();rec[k]=v}
+ if(CUR.kind==="items"){if(rec.st==="منجز")rec.prog=1;if(!rec.item){alertMsg("اكتب اسم البند");return}}
+ if(CUR.kind==="cons"&&!rec.name)return;
+ if(CUR.kind==="quotes"&&!rec.id)rec.id=rid();
+ if(CUR.kind==="exps"&&rec.qid){const q=qById(rec.qid);if(q){if(!rec.who)rec.who=q.who;else if(rec.who!==q.who){$("dMsg").textContent="المقاول ما يطابق العرض المختار ("+q.who+")";return}}}
+ if(CUR.idx==null)S[CUR.kind].push(rec);else S[CUR.kind][CUR.idx]=rec;
+ closeForm();markDirty()});
+function alertMsg(t){$("dTitle").textContent=t}
+$("dCancel").addEventListener("click",closeForm);
+$("dDel").addEventListener("click",()=>{const b=$("dDel");if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="تأكيد الحذف";return}S[CUR.kind].splice(CUR.idx,1);closeForm();markDirty()});
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-add],[data-edit],[data-src],[data-dellog],[data-approve],[data-pay],[data-newcon]");if(!b)return;
+ if(b.dataset.approve!=null&&editing()){const q=S.quotes[+b.dataset.approve];if(q){q.st="معتمد";if(!q.id)q.id=rid();markDirty()}return}
+ if(b.dataset.pay!=null&&editing()){const q=S.quotes[+b.dataset.pay];if(q){if(!q.id)q.id=rid();openForm("exps",null,{qid:q.id,who:q.who,desc:"دفعة - "+(q.scope||"")})}return}
+ if(b.dataset.newcon!=null&&editing()){openForm("cons",null,{name:b.dataset.newcon});return}
+ if(b.dataset.add&&editing())openForm(b.dataset.add,null);
+ else if(b.dataset.edit&&editing()){const [k,i]=b.dataset.edit.split(":");openForm(k,+i)}
+ else if(b.dataset.src){$("lbImg").src=b.dataset.src;try{$("lb").showModal()}catch(e){$("lb").setAttribute("open","")}}
+ else if(b.dataset.dellog!=null&&editing()){if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="تأكيد الحذف";return}S.log.splice(+b.dataset.dellog,1);markDirty()}
+});
+document.addEventListener("change",ev=>{const ts=ev.target.closest("select[data-tst]");if(ts&&editing()){S.tasks[+ts.dataset.tst].st=ts.value;markDirty();return}const s=ev.target.closest("select[data-st]");if(!s||!editing())return;const it=S.items[+s.dataset.st];it.st=s.value;if(s.value==="منجز")it.prog=1;if(s.value==="لم يبدأ")it.prog=0;markDirty()});
+$("lbX").addEventListener("click",()=>{try{$("lb").close()}catch(e){$("lb").removeAttribute("open")}});
+$("prevBtn").addEventListener("click",()=>{PREVIEW=!PREVIEW;renderAll()});
+$("undoBtn").addEventListener("click",()=>{S=JSON.parse(ORIG);DIRTY=false;renderAll()});
+window.addEventListener("beforeunload",ev=>{if(DIRTY){ev.preventDefault();ev.returnValue=""}});
+
+async function saveAtt(f){
+ const isPdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name||"");
+ if(isPdf){if(f.size>20*1024*1024)return {ok:false,err:"ملف PDF أكبر من 20 ميجا"};if(!ASSETS)return {ok:false,err:"رفع ملفات PDF غير متاح في هذا العرض. أرفق صورة بدلها، أو افتح الرابط مباشرة في المتصفح."};try{const r=await ASSETS.upload(f,{type:"application/pdf"});return {ok:true,att:{k:"pdf",id:r.id}}}catch(e){return {ok:false,err:"ما تم رفع ملف PDF ("+((e&&e.code)||"خطأ")+"). جرّب صورة بدله."}}}
+ const c=await toCanvas(f,1600);if(!c)return {ok:false,err:"ما قدرت أفتح الصورة. جرّب صيغة JPG."};
+ if(ASSETS){try{const bl=await toBlob(c);if(bl){const r=await ASSETS.upload(bl,{type:"image/jpeg"});return {ok:true,att:{k:"img",id:r.id}}}}catch(e){}}
+ try{const c2=await toCanvas(f,1200);const u=c2&&c2.toDataURL("image/jpeg",0.72);if(u&&u.startsWith("data:image/jpeg;base64,"))return {ok:true,att:{k:"img",id:u}}}catch(e){}
+ return {ok:false,err:"ما قدرت أحفظ الصورة."};
+}
+function attHTML(list){if(!Array.isArray(list)||!list.length)return "—";return list.map((a,j)=>{if(!a)return "";if(a.k==="pdf"){return /^[A-Za-z0-9_-]{8,64}$/.test(String(a.id))?'<a class="att" href="'+esc(a.id)+'.pdf" target="_blank" rel="noopener">PDF</a>':""}const s=imgSrc(a.id);return s?'<button type="button" class="att" data-src="'+esc(s)+'">صورة'+(list.length>1?" "+(j+1):"")+'</button>':""}).join("")}
+/* publish */
+function buildDoc(){
+ const c=TPL.cloneNode(true);["data-theme","style","class"].forEach(a=>c.removeAttribute(a));
+ const head=c.querySelector("head"),body=c.querySelector("body");
+ [...head.children].forEach(el=>{if(!["META","TITLE","LINK","STYLE"].includes(el.tagName))el.remove()});
+ [...body.children].forEach(el=>{if(!el.matches("div.strip,header.hdr,nav.tabs,main,div.edbar,dialog#dlg,dialog#lb,script#state,footer,script#app"))el.remove()});
+ const st=c.querySelector("#state");if(!st||!c.querySelector("#app"))return null;
+ S.updated=new Date().toISOString();
+ st.textContent=JSON.stringify(S).replace(/</g,"\\u003c");
+ return "<!DOCTYPE html>\n"+c.outerHTML;
+}
+async function publish(msgEl){
+ const out=buildDoc();if(!out){msgEl.textContent="ما قدرت أجهز الصفحة للنشر";return false}
+ try{DIRTY=false;await ART.publish(out);return true}
+ catch(e){DIRTY=true;const c=(e&&(e.code||e.message))||String(e);msgEl.textContent=String(c).includes("conflict")?"الصفحة تحدثت من مكان ثاني. حدّث الصفحة وأعد التعديل.":String(c).includes("not_")?"ما عندك صلاحية النشر في هذا العرض. افتح الرابط مباشرة في المتصفح.":"ما تم النشر ("+c+")";renderAll();return false}
+}
+$("pubBtn").addEventListener("click",async()=>{const b=$("pubBtn");b.disabled=true;$("edMsg").textContent="جاري النشر…";if(!await publish($("edMsg")))b.disabled=false});
+
+/* log with photos */
+const lMsg=t=>{$("lMsg").textContent=t};
+function loadImg(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej();im.src=URL.createObjectURL(file)})}
+async function toCanvas(file,max){let src=null,w=0,h=0;try{src=await createImageBitmap(file);w=src.width;h=src.height}catch(e){try{src=await loadImg(file);w=src.naturalWidth;h=src.naturalHeight}catch(e2){return null}}if(!w||!h)return null;const k=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return c}
+const toBlob=c=>new Promise(r=>{try{c.toBlob(b=>r(b&&b.size?b:null),"image/jpeg",0.82)}catch(e){r(null)}});
+$("lImgs").addEventListener("change",()=>{$("lPrev").innerHTML=[...$("lImgs").files].map(f=>'<button type="button" tabindex="-1"><img alt="" src="'+URL.createObjectURL(f)+'"></button>').join("")});
+$("lDate").value=today();
+$("lSave").addEventListener("click",async()=>{
+ const b=$("lSave"),t=$("lText").value.trim(),files=[...$("lImgs").files];
+ if(!t&&!files.length){lMsg("اكتب ملاحظة أو أضف صورة.");return}
+ b.disabled=true;const ids=[];
+ for(let k=0;k<files.length;k++){lMsg("تجهيز الصورة "+(k+1)+" من "+files.length+"…");
+  const c=await toCanvas(files[k],1600);if(!c){lMsg("ما قدرت أفتح الصورة "+(k+1)+". جرّب صورة بصيغة JPG.");b.disabled=false;return}
+  let id=null;if(ASSETS){try{const bl=await toBlob(c);if(bl){const r=await ASSETS.upload(bl,{type:"image/jpeg"});id=r.id}}catch(e){id=null}}
+  if(!id){const c2=await toCanvas(files[k],1200);try{const u=c2&&c2.toDataURL("image/jpeg",0.72);if(u&&u.startsWith("data:image/jpeg;base64,"))id=u}catch(e){}}
+  if(!id){lMsg("ما قدرت أحفظ الصورة "+(k+1)+".");b.disabled=false;return}ids.push(id)}
+ S.log.push({d:$("lDate").value||today(),t,imgs:ids});lMsg("جاري النشر…");
+ if(!await publish($("lMsg"))){S.log.pop();b.disabled=false}
+});
+
+(async()=>{try{const C=window.claude;if(!C||!C.use)return;const user=await C.use("user");let ok=!user;
+ if(user&&user.canEdit){try{const r=await user.canEdit();ok=r==null?true:!!r}catch(e){ok=true}}
+ ART=await C.use("artifact");if(!ART)ok=false;
+ if(ok){ASSETS=await C.use("assets");CAN=true;renderAll()}}catch(e){}})();
+}
+</script></body></html>
